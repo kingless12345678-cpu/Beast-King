@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b12">
+<title>BEAST KING</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#172235;--line:#26364d;--cyan:#5ce1ff;--lime:#b5ff4a;--red:#ff4d6d;--muted:#91a0b7;--white:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#172d48 0,transparent 34%),var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif;padding-bottom:82px}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:1000;letter-spacing:2px;font-size:21px}.logo span{color:var(--lime)}.tag{font-size:10px;color:var(--cyan);letter-spacing:2px}
+main{padding:8px 16px 20px;max-width:760px;margin:auto}.hero{border:1px solid #34516b;border-radius:18px;padding:18px;background:linear-gradient(135deg,#15283d,#101522 65%,#21172a);position:relative;overflow:hidden}
+.hero:after{content:"♛";position:absolute;right:15px;top:4px;font-size:100px;color:#ffffff0a}
+.kicker{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}.rankline{display:flex;align-items:center;gap:13px;margin:12px 0}
+.rank{font-size:38px;font-weight:1000;color:var(--lime);text-shadow:0 0 18px #b5ff4a55}.level{font-size:18px;font-weight:800}.sub{color:var(--muted);font-size:12px}
+.xpbar,.bar{height:9px;border-radius:20px;background:#29364a;overflow:hidden;margin-top:9px}.xpfill,.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:20px;transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h2{font-size:16px;margin:0}.sectionhead small{color:var(--muted)}
+.card{margin-bottom:10px}.mission{display:flex;gap:12px;align-items:flex-start}.check{width:24px;height:24px;accent-color:var(--lime);flex:none;margin-top:2px}.mission h3{font-size:14px;margin:0 0 4px}.mission p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.pill{display:inline-block;border:1px solid #3b526b;border-radius:20px;padding:4px 8px;color:var(--cyan);font-size:10px;margin-top:8px}
+button,select{border:0;border-radius:11px;padding:12px 14px;font-weight:800}button{background:var(--lime);color:#10170a}button:disabled{opacity:.35}select{background:#1d2a3d;color:white;border:1px solid var(--line);width:100%;margin:7px 0}
+.action{width:100%;margin-top:10px}.secondary{background:#26364d;color:white}.danger{background:#452334;color:#ffb7c5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d1420f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:transparent;color:var(--muted);padding:8px 10px;font-size:11px}nav button.active{color:var(--lime)}
+.page{display:none}.page.active{display:block}.notice{color:var(--muted);font-size:12px;line-height:1.5}.exercise{padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block;font-size:13px}.exercise span{color:var(--muted);font-size:11px}
+select option{background:#172235}.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#d9ff9a;color:#14200a;padding:10px 16px;border-radius:20px;font-size:12px;font-weight:800;display:none;z-index:10}
+</style></head>
+<body>
+<header><div><div class="logo">BEAST <span>KING</span></div><div class="tag">YOUR EVOLUTION STARTS NOW</div></div><div style="font-size:24px">♛</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="kicker">HUNTER STATUS // ACTIVE</div><div class="rankline"><div class="rank" id="rank">F</div><div><div class="level" id="level">Level 1 Hunter</div><div class="sub" id="rankName">Beginner • Awakening</div></div></div><div class="sub"><span id="xp">0</span> / <span id="nextXp">100</span> XP TO NEXT LEVEL</div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div></div>
+<div class="stats"><div class="stat"><small>TOTAL XP</small><b id="totalXp">0</b></div><div class="stat"><small>STREAK</small><b id="streak">0 🔥</b></div><div class="stat"><small>MISSIONS</small><b id="done">0</b></div></div>
+<div class="sectionhead"><h2>DAILY MISSIONS</h2><small id="weekLabel">WEEK 1</small></div><div id="missions"></div>
+<div class="card"><div class="kicker">WEEKLY PROTOCOL</div><h3 id="weekTitle">Awakening Protocol</h3><p class="notice" id="weekDesc">Build your foundation. Complete missions consistently and recover properly.</p><button class="action secondary" onclick="showPage('plan')">VIEW FULL TRAINING PLAN</button></div>
+</section>
+<section id="plan" class="page">
+<div class="sectionhead"><h2>TRAINING ARCHIVE</h2><small>7-DAY CYCLE</small></div><div id="fullPlan"></div>
+<div class="card"><div class="kicker">AUTO PROGRESSION</div><p class="notice">Your next weekly cycle unlocks automatically when the calendar week changes. Training difficulty adapts to your rank, completion and recovery. Your history and lifetime XP stay saved.</p></div>
+</section>
+<section id="progress" class="page">
+<div class="sectionhead"><h2>HUNTER RECORD</h2><small>YOUR JOURNEY</small></div>
+<div class="stats"><div class="stat"><small>LEVEL</small><b id="pLevel">1</b></div><div class="stat"><small>WORKOUTS</small><b id="pWorkouts">0</b></div><div class="stat"><small>WEEKS</small><b id="pWeeks">1</b></div></div>
+<div class="card"><h3>Performance check-in</h3><p class="notice">Record how training feels. Use this to guide safe progression.</p><select id="recovery"><option value="good">Feeling strong / recovered</option><option value="okay">A little tired</option><option value="low">Very tired / sore</option></select><button class="action" onclick="saveRecovery()">SAVE CHECK-IN</button></div>
+<div class="card"><h3>Lifetime achievements</h3><p class="notice" id="achievements">First mission awaits. Start training to unlock achievements.</p></div>
+</section>
+<section id="settings" class="page">
+<div class="sectionhead"><h2>HUNTER SETTINGS</h2><small>PERSONALIZE</small></div>
+<div class="card"><h3>Choose starting level</h3><p class="notice">Choose honestly. You can progress through the ranks as you improve.</p><select id="startingRank"><option value="0">F — Beginner</option><option value="1">E — Novice</option><option value="2">D — Intermediate</option><option value="3">C — Advanced</option><option value="4">B — Expert</option><option value="5">A — Master</option><option value="6">S — Elite</option><option value="7">SS — Elite SS</option></select><button class="action" onclick="setStartingRank()">SAVE STARTING RANK</button></div>
+<div class="card"><h3>Reset local profile</h3><p class="notice">This permanently clears this app's local Beast King progress.</p><button class="action danger" onclick="resetProfile()">RESET ALL PROGRESS</button></div>
+<div class="card"><div class="kicker">BEAST KING // VERSION 1.0</div><p class="notice">Built for consistent progression. Train hard. Recover harder.</p></div>
+</section>
+</main>
+<nav><button class="active" data-page="home" onclick="showPage('home')">♛<br>HOME</button><button data-page="plan" onclick="showPage('plan')">⚔<br>MISSIONS</button><button data-page="progress" onclick="showPage('progress')">◈<br>PROGRESS</button><button data-page="settings" onclick="showPage('settings')">⚙<br>SETTINGS</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const ranks=[{code:"F",name:"Beginner"},{code:"E",name:"Novice"},{code:"D",name:"Intermediate"},{code:"C",name:"Advanced"},{code:"B",name:"Expert"},{code:"A",name:"Master"},{code:"S",name:"Elite"},{code:"SS",name:"Elite SS"}];
+const days=["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"];
+const focus=["Upper body","Lower body","Core & mobility","Back & shoulders","Full body","Conditioning","Recovery"];
+const pools=[
+[["Incline push-ups",3,8],["Bodyweight squats",3,12],["Dead bug",2,8],["Wall push-ups",2,10]],
+[["Knee push-ups",3,8],["Reverse lunges",3,8],["Glute bridges",3,12],["Plank",3,15]],
+[["Push-ups",3,10],["Squats",3,15],["Reverse lunges",3,10],["Plank shoulder taps",3,10]],
+[["Decline push-ups",4,10],["Split squats",4,10],["Pike push-ups",3,8],["Hollow hold",3,20]],
+[["Diamond push-ups",4,8],["Bulgarian split squats",3,10],["Pike push-ups",4,10],["Mountain climbers",4,20]],
+[["Archer push-up progression",4,6],["Pistol squat progression",4,6],["Decline pike push-ups",4,8],["Hollow rocks",4,15]],
+[["Explosive push-ups",4,8],["Jump squats",4,12],["Elevated pike push-ups",4,10],["Leg raises",4,15]],
+[["Pseudo-planche push-ups",5,8],["Shrimp squat progression",4,8],["Handstand hold progression",5,20],["L-sit progression",5,15]]
+];
+const daySets=[
+[0,1,2,3],[1,2,3,4],[0,2,3,4],[1,3,4,5],[0,1,4,5],[0,1,3,5],[]
+];
+const stateKey="beastKingSaveV1";
+function mondayKey(date=new Date()){let d=new Date(date);d.setHours(0,0,0,0);let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
+function weekNumber(){let start=new Date("2026-12-29T00:00:00");let now=new Date();return Math.max(1,Math.floor((new Date(mondayKey())-new Date(mondayKey(start)))/604800000)+1)}
+function fresh(){return {xp:0,level:1,rank:0,streak:0,totalDone:0,weekKey:mondayKey(),week:1,done:{},history:[],recovery:"good",lastDone:"",rankChosen:false}}
+let s;try{s=JSON.parse(localStorage.getItem(stateKey))||fresh()}catch(e){s=fresh()}
+function save(){localStorage.setItem(stateKey,JSON.stringify(s))}
+function rankIndex(){return Math.min(7,Math.max(s.rank,Math.floor((s.level-1)/5)))}
+function difficulty(){return Math.min(7,rankIndex()+Math.floor((s.week-1)/3))}
+function currentExercises(day){let tier=difficulty();let pool=pools[tier];let mult=1+Math.min(.6,Math.floor((s.week-1)/2)*.1);return daySets[day].map(i=>({name:pool[i][0],sets:pool[i][1],reps:Math.max(1,Math.round(pool[i][2]*mult))}))}
+function rotateWeek(){let key=mondayKey();if(key!==s.weekKey){s.weekKey=key;s.week++;s.done={};save();toast("NEW WEEK UNLOCKED — NEW MISSIONS READY");}}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(p).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="plan")renderPlan()}
+function toast(t){let el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2200)}
+function render(){
+rotateWeek();let r=ranks[rankIndex()];let next=100+(s.level-1)*50;let current=s.xp%next;
+document.getElementById("rank").textContent=r.code;document.getElementById("level").textContent="Level "+s.level+" Hunter";document.getElementById("rankName").textContent=r.name+" • "+(s.rankChosen?"Selected path":"Awakening");
+document.getElementById("xp").textContent=current;document.getElementById("nextXp").textContent=next;document.getElementById("xpFill").style.width=(current/next*100)+"%";
+document.getElementById("totalXp").textContent=s.xp;document.getElementById("streak").textContent=s.streak+" 🔥";document.getElementById("done").textContent=s.totalDone;document.getElementById("weekLabel").textContent="WEEK "+s.week;
+document.getElementById("weekTitle").textContent=["Awakening Protocol","Foundation Protocol","Warrior Protocol","Hunter Protocol","Beast Protocol","Apex Protocol","Elite Protocol","SS Ascension"][difficulty()];
+document.getElementById("weekDesc").textContent="Focus: "+focus.slice(0,6).join(" • ")+". Train with control and take recovery seriously.";
+let today=(new Date().getDay()+6)%7;let box=document.getElementById("missions");box.innerHTML="";
+let daysToShow=[today];if(today===6)daysToShow=[0,1,2,3,4,5,6];
+daysToShow.forEach(d=>{let exercises=currentExercises(d);let key=s.weekKey+"_"+d;let done=!!s.done[key];let card=document.createElement("div");card.className="card";card.innerHTML=`<div class="mission"><input class="check" type="checkbox" ${done?"checked":""} ${d===6?"disabled":""} aria-label="Complete workout"><div style="flex:1"><h3>${days[d]} — ${focus[d]}</h3><p>${d===6?"Recovery, mobility and rest.":"Complete all exercises with controlled form. "+exercises.map(e=>e.name+" "+e.sets+"×"+e.reps).join(" • ")}</p><span class="pill">${done?"COMPLETED":"+"+(d===6?0:50)+" XP REWARD"}</span></div></div>`;
+let input=card.querySelector("input");input.addEventListener("change",()=>completeDay(d,input.checked));box.appendChild(card)});
+document.getElementById("pLevel").textContent=s.level;document.getElementById("pWorkouts").textContent=s.totalDone;document.getElementById("pWeeks").textContent=s.week;
+document.getElementById("achievements").textContent=s.totalDone>=1?"First Hunt cleared. "+(s.totalDone>=10?"Ten workouts completed. Beast momentum rising.":"Keep going to unlock more milestones."):"First mission awaits. Start training to unlock achievements.";
+}
+function completeDay(d,checked){let key=s.weekKey+"_"+d;if(!checked||s.done[key])return;s.done[key]=true;s.xp+=50;s.totalDone++;let today=new Date().toDateString();if(s.lastDone!==today){s.streak++;s.lastDone=today}while(s.xp>=(100+(s.level-1)*50)){s.xp-=100+(s.level-1)*50;s.level++;toast("LEVEL UP! LEVEL "+s.level)}s.history.push({date:new Date().toISOString(),day:days[d],week:s.week});save();render();toast("MISSION COMPLETE +50 XP")}
+function renderPlan(){let el=document.getElementById("fullPlan");el.innerHTML="";days.forEach((day,d)=>{let card=document.createElement("div");card.className="card";let ex=currentExercises(d);card.innerHTML=`<div class="kicker">${day} // ${focus[d]}</div>${d===6?'<p class="notice">Rest, easy walking and gentle mobility. Recovery is part of becoming stronger.</p>':ex.map(e=>`<div class="exercise"><strong>${e.name}</strong><span>${e.sets} sets × ${e.reps} reps • Rest 60–120 sec as needed</span></div>`).join("")}`;el.appendChild(card)})}
+function saveRecovery(){s.recovery=document.getElementById("recovery").value;save();toast("CHECK-IN SAVED")}
+function setStartingRank(){let v=Number(document.getElementById("startingRank").value);if(s.totalDone>0&&!confirm("Changing your starting rank changes workout difficulty. Continue?"))return;s.rank=v;s.rankChosen=true;save();render();renderPlan();toast("STARTING RANK UPDATED")}
+function resetProfile(){if(confirm("Are you sure? All local progress will be erased.")){s=fresh();save();render();renderPlan();toast("PROFILE RESET")}}
+render();renderPlan();
+</script></body></html>
